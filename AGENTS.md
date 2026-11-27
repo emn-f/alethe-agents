@@ -85,6 +85,9 @@ CARGO_BUILD_JOBS=4 npm run test:rust
    without limiting job parallelism (`CARGO_BUILD_JOBS=4` or `-j 4`). Heavy proc-macros and Tauri
    crates spawn multiple gigabytes per thread, which can cause OOM crashes or desktop lockups on
    multi-core workstations.
+8. **Never bypass git hooks (`--no-verify`).** If a `pre-commit` or `pre-push` hook flags a
+   false positive (e.g. a high-entropy test fixture triggering the secret scanner), diagnose the
+   root cause, fix the offending code/fixture, re-run the relevant tests, and commit normally.
 
 ## 4. Architecture at a glance
 
